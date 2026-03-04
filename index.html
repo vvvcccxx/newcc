@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたの生活改善タイプ無料診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  html, body, div, main, section, h1, p, a, button, dl, dt, dd, svg { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Noto Sans JP’, sans-serif;
+background: #141420;
+color: #f0f0f5;
+line-height: 1.7;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+
+.bg-atmosphere {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+z-index: 0;
+}
+
+.bg-atmosphere::before {
+content: ‘’;
+position: absolute;
+top: -50%; left: -50%;
+width: 200%; height: 200%;
+background: radial-gradient(ellipse at 30% 20%, rgba(6, 199, 85, 0.04) 0%, transparent 50%),
+radial-gradient(ellipse at 70% 80%, rgba(77, 159, 255, 0.03) 0%, transparent 50%);
+animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+0%, 100% { transform: translate(0, 0); }
+50% { transform: translate(-2%, 2%); }
+}
+
+.container {
+position: relative;
+z-index: 2;
+max-width: 440px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+.hero {
+padding: 48px 0 28px;
+text-align: center;
+}
+
+.hero-title {
+font-size: 24px;
+font-weight: 900;
+line-height: 1.5;
+margin-bottom: 6px;
+animation: fadeInUp 0.5s ease-out;
+}
+
+.hero-title .hl-orange { color: #ff8c42; }
+.hero-title .hl-green { color: #06C755; }
+
+.hero-sub {
+font-size: 13px;
+color: #9a9ab0;
+animation: fadeInUp 0.5s ease-out 0.1s both;
+}
+
+.checklist-hint {
+text-align: center;
+padding: 16px 0 4px;
+animation: fadeInUp 0.4s ease-out 0.05s both;
+}
+
+.checklist-hint p {
+font-size: 12px;
+color: #9a9ab0;
+}
+
+.checklist {
+padding: 8px 0 8px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.check-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 15px 16px;
+background: #1c1c2e;
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: 12px;
+cursor: pointer;
+transition: all 0.25s ease;
+animation: fadeInUp 0.4s ease-out both;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+}
+
+.check-item:nth-child(1) { animation-delay: 0.1s; }
+.check-item:nth-child(2) { animation-delay: 0.18s; }
+.check-item:nth-child(3) { animation-delay: 0.26s; }
+.check-item:nth-child(4) { animation-delay: 0.34s; }
+
+.check-item:nth-child(1) {
+animation: fadeInUp 0.4s ease-out 0.1s both, nudgeGlow 2s ease-in-out 1s 3;
+}
+
+@keyframes nudgeGlow {
+0%, 100% {
+border-color: rgba(255, 255, 255, 0.08);
+box-shadow: none;
+}
+50% {
+border-color: rgba(255, 140, 66, 0.4);
+box-shadow: 0 0 12px rgba(255, 140, 66, 0.15);
+}
+}
+
+.check-item:active { transform: scale(0.98); }
+
+.check-item.checked {
+background: rgba(255, 140, 66, 0.08);
+border-color: rgba(255, 140, 66, 0.3);
+animation: none;
+}
+
+.check-icon {
+flex-shrink: 0;
+width: 26px; height: 26px;
+border-radius: 7px;
+background: rgba(255, 255, 255, 0.06);
+border: 2px solid rgba(255, 255, 255, 0.15);
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.25s ease;
+}
+
+.check-item.checked .check-icon {
+background: #ff8c42;
+border-color: #ff8c42;
+}
+
+.check-icon svg {
+width: 13px; height: 13px;
+stroke: transparent;
+stroke-width: 2.5;
+fill: none;
+transition: stroke 0.25s ease;
+}
+
+.check-item.checked .check-icon svg { stroke: #000; }
+
+.check-text {
+font-size: 14px;
+font-weight: 700;
+transition: color 0.25s ease;
+}
+
+.check-item.checked .check-text { color: #ff8c42; }
+
+.reveal-section {
+max-height: 0;
+overflow: hidden;
+opacity: 0;
+transition: max-height 0.5s ease, opacity 0.5s ease;
+}
+
+.reveal-section.visible {
+max-height: 400px;
+opacity: 1;
+}
+
+.punch {
+text-align: center;
+padding: 20px 0 4px;
+}
+
+.punch p {
+font-size: 15px;
+font-weight: 900;
+color: #ff4d6a;
+line-height: 1.6;
+}
+
+.cta-wrapper {
+padding: 20px 0 8px;
+text-align: center;
+}
+
+.cta-button {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+width: 100%;
+padding: 18px 32px;
+background: #06C755;
+color: #fff;
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 16px;
+font-weight: 900;
+border: none;
+border-radius: 14px;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.3s ease;
+box-shadow: 0 0 30px rgba(6, 199, 85, 0.25), 0 4px 16px rgba(0,0,0,0.3);
+animation: ctaPulse 2.5s ease-in-out infinite;
+}
+
+.cta-button:hover {
+transform: translateY(-2px);
+box-shadow: 0 0 50px rgba(6, 199, 85, 0.25), 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.cta-button svg { width: 22px; height: 22px; fill: #fff; }
+
+@keyframes ctaPulse {
+0%, 100% { box-shadow: 0 0 30px rgba(6, 199, 85, 0.25), 0 4px 16px rgba(0,0,0,0.3); }
+50% { box-shadow: 0 0 50px rgba(6, 199, 85, 0.35), 0 4px 24px rgba(0,0,0,0.3); }
+}
+
+.cta-note {
+margin-top: 10px;
+font-size: 12px;
+color: #9a9ab0;
+}
+
+.cta-note span { color: #06C755; font-weight: 700; }
+
+.social-proof {
+text-align: center;
+padding: 12px 0 24px;
+}
+
+.social-proof p {
+font-size: 12px;
+color: #9a9ab0;
+}
+
+.social-proof .count {
+color: #f0f0f5;
+font-weight: 900;
+}
+
+.legal-section {
+padding: 32px 0 48px;
+border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.legal-toggle {
+display: block;
+width: 100%;
+background: none;
+border: none;
+color: #9a9ab0;
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 12px;
+text-align: center;
+cursor: pointer;
+padding: 8px;
+transition: color 0.2s;
+}
+
+.legal-toggle:hover { color: #f0f0f5; }
+.legal-toggle::after { content: ’ ▼’; font-size: 10px; }
+.legal-toggle.open::after { content: ’ ▲’; }
+
+.legal-content {
+display: none;
+margin-top: 16px;
+background: #1c1c2e;
+border: 1px solid rgba(255, 255, 255, 0.06);
+border-radius: 10px;
+padding: 20px;
+font-size: 12px;
+color: #9a9ab0;
+line-height: 2;
+}
+
+.legal-content.open { display: block; }
+
+.legal-content dt { color: #f0f0f5; font-weight: 700; display: inline; }
+.legal-content dd { display: inline; margin-left: 0; }
+.legal-content dd::after { content: ‘’; display: block; }
+
+.legal-copy {
+text-align: center;
+margin-top: 20px;
+font-size: 11px;
+color: rgba(255,255,255,0.2);
+}
+
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(16px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 768px) {
+.hero-title { font-size: 28px; }
+.container { max-width: 480px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="bg-atmosphere"></div>
+
+<main class="container">
+
+  <section class="hero">
+    <h1 class="hero-title">
+      <span class="hl-orange">当てはまる人</span><br>
+      <span class="hl-green">いますか？</span>
+    </h1>
+    <p class="hero-sub">一人で抱えなくて大丈夫です</p>
+  </section>
+
+  <div class="checklist-hint">
+    <p>当てはまるものをタップしてください</p>
+  </div>
+
+  <div class="checklist" id="checklist">
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <p class="check-text">毎月なんとなくお金が消える</p>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <p class="check-text">現状を変えたいけど何していいか分からない</p>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <p class="check-text">我慢してるのに一向に生活が改善しない</p>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <p class="check-text">何をしたらいいか全く分からない</p>
+    </div>
+  </div>
+
+  <div class="reveal-section" id="revealSection">
+
+```
+<div class="punch">
+  <p>1つでも当てはまったら<br>話だけでも聞かせてください。</p>
+</div>
+
+<section class="cta-wrapper">
+  <a href="https://lin.ee/60IMmS7" class="cta-button">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M311.7 374.7C295.5 383.2 272.5 390 256 390c-16.5 0-39.5-6.8-55.7-15.3C130.3 340.6 64 278.1 64 208.1 64 142.6 120.2 80 256 80s192 62.6 192 128.1c0 70-66.3 132.5-136.3 166.6zM256 0C114.6 0 0 93.1 0 208.1c0 65.3 33.5 123.5 86.1 165.9L64 480l77.8-41.5C173.4 451.9 213.6 460 256 460c141.4 0 256-93.1 256-251.9C512 93.1 397.4 0 256 0z"/></svg>
+    ちょっと話してみる
+  </a>
+  <p class="cta-note"><span>無料</span> ・ 話すだけOK ・ 売り込み一切なし</p>
+</section>
+
+<div class="social-proof">
+  <p>これまで <span class="count">152人</span> の方が相談しています</p>
+</div>
+```
+
+  </div>
+
+  <section class="legal-section">
+    <button class="legal-toggle" id="legalToggle" onclick="toggleLegal()">提供者情報・特定商取引法に基づく表記</button>
+    <div class="legal-content" id="legalContent">
+      <dl>
+        <dt>サービス名：</dt><dd>生活改善相談サービス</dd>
+        <dt>代表者：</dt><dd>中村 翔太</dd>
+        <dt>所在地：</dt><dd>〒160-0022 東京都新宿区新宿5-10-14 ライオンズマンション新宿 408号室</dd>
+        <dt>電話番号：</dt><dd>080-8516-1563</dd>
+        <dt>メールアドレス：</dt><dd>oonnww5863@gmail.com</dd>
+        <dt>サービス内容：</dt><dd>LINE上での無料生活改善相談の提供</dd>
+        <dt>費用：</dt><dd>無料</dd>
+      </dl>
+    </div>
+    <p class="legal-copy">&copy; 2026 生活改善相談</p>
+  </section>
+
+</main>
+
+<script>
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  var checked = document.querySelectorAll('.check-item.checked').length;
+  var reveal = document.getElementById('revealSection');
+  if (checked >= 1) {
+    reveal.classList.add('visible');
+  } else {
+    reveal.classList.remove('visible');
+  }
+}
+
+function toggleLegal() {
+  document.getElementById('legalToggle').classList.toggle('open');
+  document.getElementById('legalContent').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
